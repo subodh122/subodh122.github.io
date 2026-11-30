@@ -82,9 +82,20 @@ content:
     layout: list
     content:
       - layout: left
+        title: Alamar Biosciences
+        sub_title: Process Engineer
+        caption: August 2025 - Present
+        description: |
+          Process engineer leading manufacturing scale-up and process improvement for NULISA kit reagents.
+          Led and owned a 300% scale-up of NULISA kit reagents, aligning cross-functional stakeholders to meet aggressive production targets.
+          Drove process improvements across dispensing, automation, filling, and kitting, cutting labor hours by 50% while unlocking multifold throughput gains.
+          Established GMP documentation standards and authored core SOPs for audit readiness, and owned project-critical machinery and raw materials
+          end-to-end, from vendor selection and procurement to assembly, qualification, and deployment.
+
+      - layout: left
         title: 10x Genomics
         sub_title: Senior Research Associate I/II
-        caption: July 2021 - Present
+        caption: July 2021 - July 2025
         description: |
           Process engineer and automation specialist driving operational efficiency and cost savings through data-driven solutions. 
           Led multiple high-impact projects including custom dispensing robot optimization ($200K annual savings), 
