@@ -122,7 +122,7 @@ content:
         caption: August 2019 - June 2021
         description: |
           R&D scientist focused on fluorescent dye synthesis and process optimization. Led experimentation resulting in patented IP 
-          (USP 20220340813A1) for water-soluble fluorescent polymeric dyes. Conducted multiple DoEs for polymerization optimization, 
+          (US Patent 12,180,401 B2) for water-soluble fluorescent polymeric dyes. Conducted multiple DoEs for polymerization optimization, 
           performed MSA studies, and implemented cost-saving process improvements. Developed ML applications for reaction prediction.
 
       - layout: left
@@ -211,7 +211,7 @@ content:
         sub_title: BD Biosciences | R&D Innovation
         caption: 2020-2021
         description: |
-          Led experimentation for raw material blending strategy for fluorescent dye synthesis, resulting in patented IP (USP 20220340813A1). 
+          Led experimentation for raw material blending strategy for fluorescent dye synthesis, resulting in patented IP (US Patent 12,180,401 B2). 
           Developed novel polymer synthesis methodology with enhanced optical properties.
 
       - layout: left
@@ -250,10 +250,10 @@ content:
     layout: list
     style: grid
     content:
-      - title: United States Patent 20220340813A1
+      - title: "US Patent 12,180,401 B2: Water-soluble fluorescent polymeric dyes"
         sub_title: BD | Patent
-        caption: Oct 2022
-        link: https://patents.google.com/patent/US20220340813A1/en
+        caption: Granted (application US 2022/0340813 A1, Oct 2022)
+        link: https://patents.google.com/patent/US12180401B2/en
       - title: Venus Software Training I
         sub_title: 10x Genomics | Certification
         caption: April 2024

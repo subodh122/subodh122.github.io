@@ -21,7 +21,7 @@ Supported scale-up and tech transfer for Chromium and Xenium consumables, author
 Optimized Xenium dispensing, sealing, and shipping workflows, cutting customer complaints by 80% in two quarters and improving dry-ice packing efficiency.
 Authored FAT/SAT protocols for new sites to ensure consistent process validation, timelines, and quality checks across manufacturing locations.
 Scientist I/II, Becton Dickinson Biosciences | La Jolla, CA | August 2019 - June 2021
-Led experimentation for a raw material blending strategy for fluorescent dye synthesis, resulting in patented IP (USP 20220340813A1). Developed tunable dyes with enhanced optical properties for BD FACS reagents.
+Led experimentation for a raw material blending strategy for fluorescent dye synthesis, resulting in patented IP (US Patent 12,180,401 B2). Developed tunable dyes with enhanced optical properties for BD FACS reagents.
 Conducted multiple DoEs to optimize chain-growth polymerization, controlling reaction pathways and kinetics using SPC and GPC. Achieved repeatability and reproducibility across scales, reducing aggregation and background issues in BrilliantViolet dye reagent lots.
 Performed an MSA and Gage R&R on NanoDrop Spectrophotometer, revealing a 30% variance in absorbance causing significant  process instability. Proposed adjustments for improved calibration and enhanced quality.
 Eliminated a lyophilization step in dye production, saving $12,000 per lot in labor and product loss. Used Python for data scraping and Minitab to visualize process trends.
@@ -47,7 +47,7 @@ EDUCATION
 University of California, San Diego 		                M.S. in Materials Science and Engineering, June 2019
 Institute of Chemical Technology (UDCT), Mumbai 		            B.S. in Chemical Engineering, June 2017
 Highlights
-United States Patent 20220340813A1 WATER-SOLUBLE FLUORESCENT POLYMERIC DYES 	 	      BD | Oct 2022
+US Patent 12,180,401 B2 (application US 2022/0340813 A1) WATER-SOLUBLE FLUORESCENT POLYMERIC DYES 	 	      BD | Oct 2022
 Certified Venus Software I for Hamilton Liquid Automation Systems		             10x Genomics | April 2024
 Certified in Six Sigma Manufacturing Fundamentals Design				         BD | November 2019
 Winning author, “Proposal to study MOFs using the Synchrotron beam line (26-ID-C) at ANL”              UCSD | Spring 2018
