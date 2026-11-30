@@ -1,38 +1,160 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
-
+<html lang="{{ site.lang | default: 'en' }}">
 {%- include head.html -%}
+<body>
+  {%- if jekyll.environment == 'production' and site.gtm -%}{%- include gtm_body.html -%}{%- endif -%}
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<body class="{% if site.darkmode == true and site.darkmode != 'never' %}dark{% endif %}">
-
-  {%- include header.html -%}
-
-  <main class="page-content" aria-label="Content">
-    <div class="wrapper">
-
-      {%- if jekyll.environment == 'production' and site.gtm -%}
-        {%- include gtm_body.html -%}
-      {%- endif -%}
-
-      {%- include about.html -%}
-
-      {%- if site.version == 2 -%}
-        {% for section in site.content %}
-          <div class="container {{ section.layout }}-container">
-            <h3 id="{{ section.title | slugify }}">{{ section.title }}</h3>
-            {% include {{ section.layout | prepend: "section-" | append: ".html" }} content=section.content %}
-          </div>
-        {% endfor %}
-      {% else %}
-        {%- include v1/default.html -%}
-      {%- endif -%}
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a class="nav__brand" href="#top" aria-label="Back to top">{{ site.name | escape }}</a>
+      <nav class="nav__links" id="nav-links" aria-label="Sections">
+        <a href="#about">About</a>
+        {%- for section in site.content -%}
+          {%- assign label = section.nav | default: section.title -%}
+          <a href="#{{ section.title | slugify }}">{{ label | replace: 'Professional ', '' | replace: 'Key ', '' | replace: 'Technical ', '' }}</a>
+        {%- endfor -%}
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn nav__menu" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          {%- assign current = site.content[0].content[0] -%}
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{{ current.sub_title }} at {{ current.title }}</p>
+          <h1>{{ site.name | escape }}</h1>
+          <p class="hero__title">{{ site.title | escape }}</p>
+          {%- if site.tagline -%}<p class="hero__tagline">{{ site.tagline }}</p>{%- endif -%}
+          <div class="hero__cta">
+            {%- for link in site.additional_links -%}
+              {%- if link.title == 'Download CV' -%}
+                <a class="btn btn--primary" href="{{ link.url | relative_url }}" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download CV</a>
+              {%- endif -%}
+            {%- endfor -%}
+            <a class="btn" href="mailto:{{ site.email }}"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Get in touch</a>
+          </div>
+          <ul class="socials" aria-label="Profiles">
+            {%- for link in site.social -%}
+              <li><a href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ link.name }}" title="{{ link.name }}"><i class="{{ link.icon | replace: 'fab ', 'fa-brands ' | replace: 'fas ', 'fa-solid ' }}" aria-hidden="true"></i></a></li>
+            {%- endfor -%}
+          </ul>
+          <p class="hero__meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ site.location }}</p>
+        </div>
+        <div class="hero__photo">
+          <img src="{{ site.about_profile_image | default: site.image | relative_url }}" alt="Portrait of {{ site.name | escape }}" width="420" height="420">
+        </div>
+      </div>
+      {%- if site.metrics -%}
+      <div class="wrap">
+        <ul class="metrics">
+          {%- for m in site.metrics -%}
+            <li class="metric reveal"><span class="metric__value">{{ m.value }}</span><span class="metric__label">{{ m.label }}</span></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+      {%- endif -%}
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap split">
+        <h2 class="section__title">About</h2>
+        <div class="prose reveal">{{ site.about_content | strip | markdownify }}</div>
+      </div>
+    </section>
+
+    {%- for section in site.content -%}
+    <section class="section section--{{ section.style | default: 'timeline' }}" id="{{ section.title | slugify }}">
+      <div class="wrap {% if section.style == 'timeline' or section.style == nil %}split{% endif %}">
+        <h2 class="section__title">{{ section.title }}</h2>
+
+        {%- if section.style == 'cards' -%}
+          <div class="cards">
+            {%- for item in section.content -%}
+              {%- assign parts = item.sub_title | split: ' | ' -%}
+              <article class="card reveal">
+                <div class="card__top"><span class="tag">{{ parts[0] }}</span><span class="muted">{{ item.caption }}</span></div>
+                <h3>{{ item.title }}</h3>
+                {%- if parts[1] -%}<p class="card__kicker">{{ parts[1] }}</p>{%- endif -%}
+                <div class="card__body">{{ item.description | strip | markdownify }}</div>
+              </article>
+            {%- endfor -%}
+          </div>
+
+        {%- elsif section.style == 'chips' -%}
+          <div class="skills">
+            {%- for item in section.content -%}
+              <div class="skill reveal">
+                <h3>{{ item.title }}</h3>
+                <p class="muted">{{ item.sub_title }}</p>
+                <ul class="chips">
+                  {%- assign chips = item.description | strip | split: ', ' -%}
+                  {%- for chip in chips -%}<li>{{ chip | strip }}</li>{%- endfor -%}
+                </ul>
+              </div>
+            {%- endfor -%}
+          </div>
+
+        {%- elsif section.style == 'grid' -%}
+          <ul class="awards">
+            {%- for item in section.content -%}
+              {%- assign parts = item.sub_title | split: ' | ' -%}
+              <li class="award reveal">
+                <span class="award__icon" aria-hidden="true"><i class="fa-solid {% if parts[1] == 'Patent' %}fa-lightbulb{% elsif parts[1] == 'Certification' %}fa-certificate{% else %}fa-flask{% endif %}"></i></span>
+                <div>
+                  <h3>{{ item.title }}</h3>
+                  <p class="muted">{{ parts[0] }} · {{ parts[1] }} · {{ item.caption }}</p>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+
+        {%- else -%}
+          <ol class="timeline">
+            {%- for item in section.content -%}
+              <li class="tl reveal">
+                <div class="tl__when">{{ item.caption }}</div>
+                <div class="tl__body">
+                  <h3>{{ item.title }}</h3>
+                  <p class="tl__role">{{ item.sub_title }}</p>
+                  <div class="tl__desc">{{ item.description | strip | markdownify }}</div>
+                  {%- if item.highlights -%}
+                    <ul class="ticks">
+                      {%- for h in item.highlights -%}<li>{{ h }}</li>{%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </div>
+              </li>
+            {%- endfor -%}
+          </ol>
+        {%- endif -%}
+      </div>
+    </section>
+    {%- endfor -%}
+
+    {%- if site.more_content -%}
+    <section class="section" id="more">
+      <div class="wrap split">
+        <h2 class="section__title">{{ site.more_title | default: 'More' }}</h2>
+        <details class="more reveal">
+          <summary>Automation details, research history, volunteering &amp; languages</summary>
+          <div class="prose">{{ site.more_content | markdownify }}</div>
+        </details>
+      </div>
+    </section>
+    {%- endif -%}
   </main>
 
   {%- include footer.html -%}
-  {% if site.darkmode == false %}
-    <script src="{{ '/assets/js/index.js' | relative_url }}"></script>
-  {% endif %}
+  <script src="{{ '/assets/js/index.js' | relative_url }}"></script>
 </body>
-
 </html>

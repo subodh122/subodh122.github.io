@@ -2,7 +2,7 @@
 # https://github.com/sproogen/modern-resume-theme
 
 # Theme settings
-remote_theme: sproogen/modern-resume-theme
+# Custom layout (previously sproogen/modern-resume-theme)
 title: Subodh Sonar - Scientist | Process & Automation Engineer | Materials Researcher
 
 # Content configuration version
@@ -21,6 +21,18 @@ about: >
   through data-driven solutions and process improvements. Skilled in PCR, cytometry, library prep and 10x Single Cell Chromium techniques 
   and troubleshooting complex lab protocols. Experienced in developing SOPs, drafting batch records, and managing engineering changes. 
   Strong collaborator with cross-functional teams with excellent communication, organization, and mentoring skills.
+
+# Hero
+tagline: Scaling biotech manufacturing through automation, lean processes, and frugal experimentation.
+metrics:
+  - value: 7+ yrs
+    label: Biotech process & automation
+  - value: 300%
+    label: NULISA kit reagent scale-up
+  - value: $4M
+    label: Inventory saved via shelf-life extension
+  - value: $1.4M
+    label: Scrap cost reduction
 
 # Social media links
 social:
@@ -74,12 +86,13 @@ about_content: |
   **If the lab is a machine, I'm here to make it run smoother, smarter, and more sustainably.**
 
 # Dark mode settings
-darkmode: never
+darkmode: auto   # follows the visitor's system setting; toggle in the nav
 
 # Content sections
 content:
   - title: Professional Experience
     layout: list
+    style: timeline
     content:
       - layout: left
         title: Alamar Biosciences
@@ -87,10 +100,11 @@ content:
         caption: August 2025 - Present
         description: |
           Process engineer leading manufacturing scale-up and process improvement for NULISA kit reagents.
-          Led and owned a 300% scale-up of NULISA kit reagents, aligning cross-functional stakeholders to meet aggressive production targets.
-          Drove process improvements across dispensing, automation, filling, and kitting, cutting labor hours by 50% while unlocking multifold throughput gains.
-          Established GMP documentation standards and authored core SOPs for audit readiness, and owned project-critical machinery and raw materials
-          end-to-end, from vendor selection and procurement to assembly, qualification, and deployment.
+        highlights:
+          - Led and owned a 300% scale-up of NULISA kit reagents, aligning cross-functional stakeholders to meet aggressive production targets
+          - Drove strategic process improvements across dispensing, automation, filling, and kitting, cutting labor hours by 50% while unlocking multifold throughput gains
+          - Established GMP documentation standards and authored core SOPs to ensure audit readiness and sustained compliance
+          - Owned end-to-end execution of project-critical machinery and raw materials, from vendor selection and procurement to assembly, qualification, and deployment
 
       - layout: left
         title: 10x Genomics
@@ -121,6 +135,7 @@ content:
 
   - title: Education
     layout: list
+    style: timeline
     content:
       - layout: left
         title: University of California, San Diego
@@ -141,6 +156,7 @@ content:
 
   - title: Key Projects
     layout: list
+    style: cards
     content:
       - layout: left
         title: Custom Dispensing Robot Optimization
@@ -231,90 +247,25 @@ content:
           Established backup supply networks and quality assurance protocols
 
   - title: Achievements
-    layout: text
-    content: |
-      <style>
-        .achievements-grid {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 20px;
-          margin: 20px 0;
-        }
-        .achievement-item {
-          background: var(--card-background);
-          border-radius: 8px;
-          padding: 25px 20px;
-          text-align: center;
-          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-          border: 1px solid var(--border-color);
-        }
-        .achievement-title {
-          font-size: 1.6em;
-          font-weight: 600;
-          color: var(--primary-color);
-          margin-bottom: 8px;
-          line-height: 1.3;
-        }
-        .achievement-subtitle {
-          font-size: 1.4em;
-          color: var(--text-color);
-          margin-bottom: 5px;
-          font-weight: 500;
-        }
-        .achievement-date {
-          font-size: 1.3em;
-          color: var(--text-muted);
-          font-style: italic;
-        }
-        @media (max-width: 1200px) {
-          .achievements-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
-        }
-        @media (max-width: 768px) {
-          .achievements-grid {
-            grid-template-columns: 1fr;
-          }
-          .achievement-item {
-            padding: 20px 15px;
-          }
-          .achievement-title {
-            font-size: 1.5em;
-          }
-          .achievement-subtitle {
-            font-size: 1.3em;
-          }
-        }
-      </style>
-
-      <div class="achievements-grid">
-        <div class="achievement-item">
-          <div class="achievement-title">United States Patent 20220340813A1</div>
-          <div class="achievement-subtitle">BD | Patent Achievement</div>
-          <div class="achievement-date">Oct 2022</div>
-        </div>
-        
-        <div class="achievement-item">
-          <div class="achievement-title">Venus Software Training I</div>
-          <div class="achievement-subtitle">10x Genomics | Certification</div>
-          <div class="achievement-date">April 2024</div>
-        </div>
-        
-        <div class="achievement-item">
-          <div class="achievement-title">Six Sigma Manufacturing Fundamentals</div>
-          <div class="achievement-subtitle">BD | Certification</div>
-          <div class="achievement-date">November 2019</div>
-        </div>
-        
-        <div class="achievement-item">
-          <div class="achievement-title">MOFs Synchrotron Beam Line Proposal</div>
-          <div class="achievement-subtitle">UCSD | Research Achievement</div>
-          <div class="achievement-date">Spring 2018</div>
-        </div>
-      </div>
+    layout: list
+    style: grid
+    content:
+      - title: United States Patent 20220340813A1
+        sub_title: BD | Patent
+        caption: Oct 2022
+      - title: Venus Software Training I
+        sub_title: 10x Genomics | Certification
+        caption: April 2024
+      - title: Six Sigma Manufacturing Fundamentals
+        sub_title: BD | Certification
+        caption: November 2019
+      - title: MOFs Synchrotron Beam Line Proposal
+        sub_title: UCSD | Research
+        caption: Spring 2018
 
   - title: Technical Skills
     layout: list
+    style: chips
     content:
       - layout: left
         title: Analytical Tools
@@ -335,7 +286,7 @@ content:
         sub_title: Analytics & Visualization
         caption: Data Science Tools
         description: |
-          JMP, Minitab, Tableau, Python (Pandas, Scikit-learn, Streamlit), CAD, Solidworks
+          JMP, Minitab, Tableau, Python, Pandas, Scikit-learn, Streamlit, CAD, Solidworks
 
       - layout: left
         title: Process Development
@@ -359,50 +310,56 @@ content:
           PCR, Cytometry, Library Prep, 10x Single Cell Chromium, Microfluidics, Gel Bead Technology
 
 # More Section
-more_title: Professional Experience & Research
+more_title: Automation, Research & More
 more_content: |
   **Automation Experience:**
-  
+
   **10x Genomics | Hamilton STAR, STARlet, Vantage**
-  • Scripted methods for scaled-down oligo-ligation chemistry with modular functions for R&D
-  • Implemented custom tip adapter and pickup pattern to achieve barcode diversity
-  • Optimized liquid class for viscous gel-bead solutions in aqueous buffers, saving 8 hours per iteration
-  • Assisted in automating manual dispensing processes, creating SOPs, conducting FMEA, and ensuring QC sampling
-  • Designed and executed cross-contamination study for automated dispensing in next-gen Xenium plates
+
+  - Scripted methods for scaled-down oligo-ligation chemistry with modular functions for R&D
+  - Implemented custom tip adapter and pickup pattern to achieve barcode diversity
+  - Optimized liquid class for viscous gel-bead solutions in aqueous buffers, saving 8 hours per iteration
+  - Assisted in automating manual dispensing processes, creating SOPs, conducting FMEA, and ensuring QC sampling
+  - Designed and executed cross-contamination study for automated dispensing in next-gen Xenium plates
 
   **BD Biosciences | ML apps, Opentrons**
-  • Developed ML app for predicting functional group exchange reactions, achieving 4% mean squared error
-  • Modeled using SVM, XgBoost and RF Regressors, deployed using Gradio
-  • Saved 16 hours of R&D per screening run and reduced QC testing load
+
+  - Developed ML app for predicting functional group exchange reactions, achieving 4% mean squared error
+  - Modeled using SVM, XgBoost and RF Regressors, deployed using Gradio
+  - Saved 16 hours of R&D per screening run and reduced QC testing load
 
   ---
 
   **Research Experience:**
-  
+
   **Graduate Researcher, University of California San Diego (2018-2019)**
-  • Conducted interdisciplinary research in advanced materials as part of MURI-funded project
-  • Focused on polydopamine nanoparticle synthesis, mixed-matrix membranes, and bio-inspired chemical systems
-  • Achieved high absorptive thin films for solar energy applications
-  • ECE136L: Fabricated diodes, LEDs, MOS capacitors, and FETs via photolithography and thin-film deposition
-  • ECE202: Conducted characterization of implantable sensing electrodes, designed EEG/EMG arrays using CAD
+
+  - Conducted interdisciplinary research in advanced materials as part of MURI-funded project
+  - Focused on polydopamine nanoparticle synthesis, mixed-matrix membranes, and bio-inspired chemical systems
+  - Achieved high absorptive thin films for solar energy applications
+  - ECE136L: Fabricated diodes, LEDs, MOS capacitors, and FETs via photolithography and thin-film deposition
+  - ECE202: Conducted characterization of implantable sensing electrodes, designed EEG/EMG arrays using CAD
 
   **Undergraduate Researcher, Institute of Chemical Technology (2016-2017)**
-  • Designed, synthesized and analyzed Cerium and Zirconium-based MOFs (UiO-66/808) and APTES-functionalized MCM-41 catalysts
-  • Achieved >90% conversions in 30+ catalytic reactions such as transamination, formylation and CO₂ cycloaddition
+
+  - Designed, synthesized and analyzed Cerium and Zirconium-based MOFs (UiO-66/808) and APTES-functionalized MCM-41 catalysts
+  - Achieved >90% conversions in 30+ catalytic reactions such as transamination, formylation and CO₂ cycloaddition
 
   **Summer Researcher, Department of Chemical Engineering, IIT Bombay (2015)**
-  • Assessed small molecule recovery from polymeric by-products (Asphaltenes) of refined crude oil
-  • Estimated molecular weight through osmolality measurements and HPTLC analysis
-  • Classified macromolecule constituents and identified separable organic compounds using polarity-based solvent mixtures
+
+  - Assessed small molecule recovery from polymeric by-products (Asphaltenes) of refined crude oil
+  - Estimated molecular weight through osmolality measurements and HPTLC analysis
+  - Classified macromolecule constituents and identified separable organic compounds using polarity-based solvent mixtures
 
   ---
 
   **Additional Information:**
-  
+
   **Volunteer Experience:**
-  • Green Trails Volunteer at Indiahikes (2017-Present): Participated in Green Trails activity in Jiskun, Himachal Pradesh
-  • Awarded Green Trekker certificate for maximum contribution towards waste collection and segregation on Rupin Pass trail
-  • Event Head at ManZar ICT (2015-2016): Brought music partners and secured INR 100,000 in prize money sponsorship
+
+  - Green Trails Volunteer at Indiahikes (2017-Present): Participated in Green Trails activity in Jiskun, Himachal Pradesh
+  - Awarded Green Trekker certificate for maximum contribution towards waste collection and segregation on Rupin Pass trail
+  - Event Head at ManZar ICT (2015-2016): Brought music partners and secured INR 100,000 in prize money sponsorship
 
   **Languages:** English (Fluent), Hindi (Native), Marathi (Native)
 
@@ -436,12 +393,7 @@ footer: |
 
 # Jekyll settings
 plugins:
-  - jekyll-remote-theme
   - jekyll-seo-tag
-
-sass:
-  sass_dir: _sass
-  style: compressed
 
 exclude:
   - Gemfile

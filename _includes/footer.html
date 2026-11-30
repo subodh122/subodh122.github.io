@@ -1,10 +1,10 @@
-<div class="container footer-container">
-  <p>
-    {{ site.name | escape }} -
-    <a href="mailto:{{ site.email }}" target="_blank">{{ site.email | escape }}</a>
-    {%- if site.footer_show_references -%}
-      &nbsp;- {{ site.references_title | default: "References on request" }}
-    {%- endif -%}
-    &nbsp;- Last edited {{ site.time | date: "%B %Y" }}
-  </p>
-</div>
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>
+      {{ site.name | escape }} -
+      <a href="mailto:{{ site.email }}">{{ site.email | escape }}</a>
+      &nbsp;- Last edited {{ site.time | date: "%B %Y" }}
+    </p>
+    <p class="muted">&copy; {{ site.time | date: "%Y" }} {{ site.name | escape }} · <a href="#top">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a></p>
+  </div>
+</footer>
