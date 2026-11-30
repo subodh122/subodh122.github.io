@@ -2,9 +2,14 @@ Subodh Sonar
 Scientist | Process & Automation Engineer | Materials Researcher
 San Francisco, CA - open to relocation | 858-247-9521 | sds.powai@gmail.com | LinkedIn
 PRofile
-Experienced process engineer and materials scientist with 5+ years in biotech, with strong expertise in molecular biology workflows, process optimization, and Hamilton liquid handling automation. Proven track record in driving operational efficiency and cost savings through data-driven solutions and process improvements. Skilled in PCR , cytometry, library prep and 10x Single Cell Chromium techniques and troubleshooting complex lab protocols. Experienced in developing SOPs, drafting batch records, and managing engineering changes. Strong collaborator with cross-functional teams with excellent communication, organization, and mentoring skills. 
+Experienced process engineer and materials scientist with 7+ years in biotech, with strong expertise in molecular biology workflows, process optimization, and Hamilton liquid handling automation. Proven track record in driving operational efficiency and cost savings through data-driven solutions and process improvements. Skilled in PCR , cytometry, library prep and 10x Single Cell Chromium techniques and troubleshooting complex lab protocols. Experienced in developing SOPs, drafting batch records, and managing engineering changes. Strong collaborator with cross-functional teams with excellent communication, organization, and mentoring skills. 
 WORK EXPERIENCE
-Senior Research Associate I/ II, 10x Genomics | Pleasanton, CA | July 2021 - Present
+Process Engineer, Alamar Biosciences | August 2025 - Present
+Led and owned a 300% scale-up of NULISA kit reagents, aligning cross-functional stakeholders to meet aggressive production targets.
+Drove strategic process improvements across dispensing, automation, filling, and kitting, cutting labor hours by 50% while unlocking multifold throughput gains.
+Established GMP documentation standards and authored core SOPs to ensure audit readiness and sustained compliance.
+Owned end-to-end execution of project-critical machinery and raw materials, from vendor selection and procurement to assembly, qualification, and deployment.
+Senior Research Associate I/ II, 10x Genomics | Pleasanton, CA | July 2021 - July 2025
 Developed a cleaning and drying-in-place protocol for a custom dispensing robot, saving 180 labor hours and $200K annually. Replaced complex assays with a total organic carbon (TOC) based QC method, reducing testing costs by $3,000 per run.
 Reduced scrap costs by $1.4M by mitigating process variation in multi-day oligo-ligation processes for Chromium Single Cell consumables. Identified key failure modes linked to chemical interactions in polymer  and oligo chains on microfluidic chip performance.
 Extended shelf life of Chromium Single Cell gel bead reagents from 2 to 4 years by validating real-time data against original QC results, saving ~$4M in inventory costs.
