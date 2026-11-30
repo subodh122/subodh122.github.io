@@ -111,7 +111,7 @@
               <li class="award reveal">
                 <span class="award__icon" aria-hidden="true"><i class="fa-solid {% if parts[1] == 'Patent' %}fa-lightbulb{% elsif parts[1] == 'Certification' %}fa-certificate{% else %}fa-flask{% endif %}"></i></span>
                 <div>
-                  <h3>{{ item.title }}</h3>
+                  <h3>{% if item.link %}<a class="award__link" href="{{ item.link }}" target="_blank" rel="noopener">{{ item.title }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>{% else %}{{ item.title }}{% endif %}</h3>
                   <p class="muted">{{ parts[0] }} · {{ parts[1] }} · {{ item.caption }}</p>
                 </div>
               </li>
